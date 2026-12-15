@@ -257,7 +257,7 @@ if(t>=9)return{lv:3,m:th>=1?SLM['3a']:SLM['3b']};
 return th>=6?{lv:4,m:SLM[4]}:{lv:5,m:th>=1?SLM['5a']:SLM['5b']}}
 function nutGuide(c){const T='🍱 오늘 일정 대비 식단 밸런스 <button class="info" onclick="openInfo(\'cal\')" aria-label="식사 관리 가이드 상세 기준 보기">ⓘ</button>';if(!c.rec)return gbox(T,'',`<p>🧸 건강 탭에서 신체 프로필을 저장하면, 오늘 주요 일정과 섭취량을 비교한 식단 밸런스를 알려 드려요.</p>`)+mealGuide(c);
 const r=rxRes(c);return gbox(T,`섭취율 ${r.pct}%`,`${r.lv==3?`<div class="nbw"><span class="nb">${r.badge}</span></div>`:''}<p>${r.m}</p>`,r.ok)+mealGuide(c)}
-function mealGuide(c){if(!c.rec)return gbox('🥗 식단 가이드','',`<p>건강 탭에서 신체 프로필을 저장하면 부족한 영양소에 맞는 메뉴를 알려 드려요.</p>`,0,'sub');const T='🥗 식단 가이드 <button class="info" onclick="refreshGuide()" aria-label="추천 메뉴 새로고침" title="다른 메뉴 추천">🔄</button>';if(!c.rec)return gbox(T,'',`<p>건강 탭에서 신체 프로필을 저장하면 부족한 영양소에 맞는 메뉴를 알려 드려요.</p>`,0,'sub');
+function mealGuide(c){if(!c.rec||!c.h.foods.length)return gbox('🥗 식단 가이드','',`<p>건강 탭에서 신체 프로필을 저장하면 부족한 영양소에 맞는 메뉴를 알려 드려요.</p>`,0,'sub');const T='🥗 식단 가이드 <button class="info" onclick="refreshGuide()" aria-label="추천 메뉴 새로고침" title="다른 메뉴 추천">🔄</button>';if(!c.rec)return gbox(T,'',`<p>건강 탭에서 신체 프로필을 저장하면 부족한 영양소에 맞는 메뉴를 알려 드려요.</p>`,0,'sub');
 const r=rxRes(c),w=r.ms.w;let st,items;
 if(r.lv==1){st=NN[r.i]+' 부족';items=cachedMenus('1|'+r.i,av=>guideMenus(r.rem,w,r.i,0,gSeed,av))}
 else if(r.lv==2&&r.lack!==null){st=NN[r.lack]+' 부족';items=cachedMenus('2|'+r.lack,av=>guideMenus(Math.max(r.rem,300),w,r.lack,0,gSeed,av))}
